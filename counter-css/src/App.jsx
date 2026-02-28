@@ -43,7 +43,12 @@ function Counter(){
 
     <button onClick={()=>setInput(0)}>reset</button>
 
+    {/* newly added */}
     <button onClick={()=>setInput(input**2)}>power</button>
+    <button onClick={()=>setInput(input%10)}>modulus</button>
+    <button onClick={()=>setInput(input*100)}>multiply</button>
+    <button onClick={()=>setInput(Math.sqrt(input))}>square</button>
+    <button onClick={()=>setInput(input**3)}>cube</button>
     </>
    )
 }
