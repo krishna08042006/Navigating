@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,useEffect} from "react";
 
 //Main component with the state defined
 export default function App(){
@@ -20,19 +20,30 @@ function Item({setItem}){
 
   return(
     <>
-    <button onClick={()=>setItem("sidebar")}>sidebar</button> 
+    <button onClick={()=>setItem("counter")}>counter</button> 
     <button onClick={()=>setItem("main")}>main</button> 
-    <button onClick={()=>setItem("footer")}>footer</button> 
+    <button onClick={()=>setItem("footer")}>Automatic</button> 
     <button onClick={()=>setItem("navbar")}>Navbar</button>
     </>  
 
   )
 }
 
-function Sidebar(){
+function Counter(){
+  const[input,setInput]=useState(0);
    return(
     <>
-    <h1>This is sidebar</h1>
+    <h1>This is counter app</h1> 
+
+    <h2>{input}</h2> 
+
+    <button onClick={()=>setInput(input+1)}>increase</button> 
+
+    <button onClick={()=>setInput(input-1)}>decrease</button> 
+
+    <button onClick={()=>setInput(0)}>reset</button>
+
+    <button onClick={()=>setInput(input**2)}>power</button>
     </>
    )
 }
@@ -45,10 +56,21 @@ function Main(){
   )
 }
 
-function Footer(){
+function StopWatch(){
+  const[item,setItem]=useState(0);
+
+  useEffect(()=>{
+    const counting=setInterval(()=>{
+      setItem(prev=>prev+1);
+    },1000)
+
+    return ()=>clearInterval(counting)
+
+  },[]);
+
   return(
    <>
-   <h1>This is footer</h1>
+   <h1>{item}</h1> 
    </>
   )
 }
@@ -66,14 +88,14 @@ function Navbar(){
 function Navigation({item}){
   switch(item){
    
-  case "sidebar":
-    return <Sidebar/> 
+  case "counter":
+    return <Counter/> 
 
   case "main":
     return <Main/> 
 
   case "footer":
-    return <Footer/>
+    return <StopWatch/>
   
   case "navbar":
     return <Navbar/>
